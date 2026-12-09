@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questify Academy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f3a34'/><text x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23f4c95d' font-family='sans-serif'>Q</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#1f3a34;--chalk:#eef1ea;--chalk-dim:#a9bcb3;--ink:#1c2b27;--c1:#f4c95d;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--board);color:var(--chalk);font:400 1rem/1.4 var(--body)}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 16px}
+.bar a.back{color:var(--chalk);font-weight:700}
+h1{font:800 1.4rem/1 var(--display);margin:0;letter-spacing:-.01em}
+.hint{margin:0;color:var(--chalk-dim);font-size:.9rem;flex:1 1 240px}
+.btns{display:flex;gap:10px;margin-left:auto}
+.btn{font:700 .95rem var(--body);padding:8px 16px;border:0;border-radius:999px;background:var(--chalk);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--c1)}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="./">Back to games</a>
+  <h1 id="name"></h1>
+  <p class="hint">Blank screen? That site may not allow embedding. Use Open in new tab.</p>
+  <div class="btns">
+    <button class="btn" id="fs" type="button">Fullscreen</button>
+    <a class="btn" id="out" target="_blank" rel="noopener">Open in new tab</a>
+  </div>
+</header>
+<iframe id="frame" allow="fullscreen; autoplay; gamepad; clipboard-write" allowfullscreen></iframe>
+
+<script>
+// Add more embeds here, then link to play.html?g=<key>
+const games = {
+  "roblox": { name: "Roblox", url: "https://monoxide.dev/ronoxide" },
+  "slope-rider": { name: "Slope Rider", url: "https://ayantuffboi.github.io/slope-rider/snow-rider.html" }
+};
+const id = new URLSearchParams(location.search).get("g");
+if (!id || !Object.hasOwn(games, id)) {
+  location.replace("./");
+} else {
+  const g = games[id];
+  document.title = g.name + " | Questify Academy";
+  document.getElementById("name").textContent = g.name;
+  const frame = document.getElementById("frame");
+  frame.title = g.name;
+  frame.src = g.url;
+  document.getElementById("out").href = g.url;
+  document.getElementById("fs").addEventListener("click", () => frame.requestFullscreen && frame.requestFullscreen());
+}
+</script>
+</body>
+</html>
